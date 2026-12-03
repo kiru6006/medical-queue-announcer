@@ -11,7 +11,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StaffLayout } from "../layouts/StaffLayout";
-import { apiClient, getCsrfCookie } from "../services/api";
+import { TV_DISPLAY_URL, apiClient, getCsrfCookie } from "../services/api";
 
 export default function DisplaysAdminPage() {
   const queryClient = useQueryClient();
@@ -117,8 +117,19 @@ export default function DisplaysAdminPage() {
                 {activeCode.code}
               </Box>
             </Typography>
-            <Typography variant="body2">
-              Paste into TV Display (http://localhost:5174) before {activeCode.expiresAt}.
+            <Typography variant="body2" sx={{ mt: 0.5 }}>
+              Paste into TV Display before {activeCode.expiresAt}.{" "}
+              <Button
+                component="a"
+                href={TV_DISPLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="small"
+                variant="outlined"
+                sx={{ ml: 1 }}
+              >
+                Open TV Display
+              </Button>
             </Typography>
           </Alert>
         )}

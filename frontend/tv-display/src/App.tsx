@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DEMO_CHANNEL_NAME, demoFetch } from "../../../packages/demo-engine/src/index";
 import {
   WebSpeechTtsProvider,
   ZoneAudioQueue,
@@ -13,9 +14,11 @@ import {
 } from "./layouts/DisplayLayouts";
 import { DisplayEventProcessor, type DisplayEventEnvelope } from "./sync/eventProcessor";
 
+const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 const WS_BASE = import.meta.env.VITE_WS_BASE_URL ?? "ws://localhost:8000";
 const STORAGE_KEY = "mq_tv_device_token";
+const apiFetch: typeof fetch = IS_DEMO_MODE ? demoFetch : window.fetch.bind(window);
 
 export function App() {
   const [deviceToken, setDeviceToken] = useState<string>(() =>
@@ -36,7 +39,7 @@ export function App() {
     async (announcementEventId: string, status: PlaybackAckStatus) => {
       if (!deviceToken) return;
       try {
-        await fetch(`${API_BASE}/api/v1/announcements/${announcementEventId}/ack`, {
+        await apiFetch(`${API_BASE}/api/v1/announcements/${announcementEventId}/ack`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -54,7 +57,7 @@ export function App() {
   const fetchSnapshot = useCallback(async () => {
     if (!deviceToken) return;
     try {
-      const res = await fetch(`${API_BASE}/api/v1/displays/snapshot`, {
+      const res = await apiFetch(`${API_BASE}/api/v1/displays/snapshot`, {
         headers: { "X-Device-Token": deviceToken },
       });
       if (!res.ok) {
@@ -85,6 +88,49 @@ export function App() {
     if (!deviceToken) return;
     void fetchSnapshot();
 
+    const handleEnvelope = (parsed: DisplayEventEnvelope) => {
+      if (!parsed.event_id) return;
+      processorRef.current.process(
+        parsed,
+        (evt) => {
+          void fetchSnapshot();
+          if (
+            (evt.event_type === "patient.called" || evt.event_type === "patient.recalled") &&
+            typeof evt.payload.announcement_event_id === "string" &&
+            typeof evt.payload.rendered_text === "string"
+          ) {
+            audioQueueRef.current?.enqueue({
+              announcementEventId: evt.payload.announcement_event_id,
+              text: evt.payload.rendered_text,
+              languageCode: "en-IN",
+            });
+          }
+        },
+        () => {
+          void fetchSnapshot();
+        },
+      );
+    };
+
+    if (IS_DEMO_MODE) {
+      setConnectionState("CONNECTED");
+      const channel =
+        typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(DEMO_CHANNEL_NAME) : null;
+      if (channel) {
+        channel.onmessage = (ev: MessageEvent) => {
+          handleEnvelope(ev.data as DisplayEventEnvelope);
+        };
+      }
+      const onStorage = () => {
+        void fetchSnapshot();
+      };
+      window.addEventListener("storage", onStorage);
+      return () => {
+        channel?.close();
+        window.removeEventListener("storage", onStorage);
+      };
+    }
+
     let closed = false;
     let attempt = 0;
     let ws: WebSocket | null = null;
@@ -99,28 +145,7 @@ export function App() {
       };
       ws.onmessage = (msg) => {
         try {
-          const parsed = JSON.parse(String(msg.data)) as DisplayEventEnvelope;
-          if (!parsed.event_id) return;
-          processorRef.current.process(
-            parsed,
-            (evt) => {
-              void fetchSnapshot();
-              if (
-                (evt.event_type === "patient.called" || evt.event_type === "patient.recalled") &&
-                typeof evt.payload.announcement_event_id === "string" &&
-                typeof evt.payload.rendered_text === "string"
-              ) {
-                audioQueueRef.current?.enqueue({
-                  announcementEventId: evt.payload.announcement_event_id,
-                  text: evt.payload.rendered_text,
-                  languageCode: "en-IN",
-                });
-              }
-            },
-            () => {
-              void fetchSnapshot();
-            },
-          );
+          handleEnvelope(JSON.parse(String(msg.data)) as DisplayEventEnvelope);
         } catch {
           // Ignore malformed frames
         }
@@ -136,7 +161,7 @@ export function App() {
 
     connect();
     const hbInterval = window.setInterval(() => {
-      void fetch(`${API_BASE}/api/v1/displays/heartbeat`, {
+      void apiFetch(`${API_BASE}/api/v1/displays/heartbeat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -157,7 +182,7 @@ export function App() {
   const handlePair = async () => {
     setPairingError(null);
     try {
-      const res = await fetch(`${API_BASE}/api/v1/displays/pair`, {
+      const res = await apiFetch(`${API_BASE}/api/v1/displays/pair`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pairing_code: pairingInput.trim() }),

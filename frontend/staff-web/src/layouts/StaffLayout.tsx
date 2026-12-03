@@ -1,8 +1,8 @@
-import { AppBar, Box, Button, Container, Stack, Toolbar, Typography } from "@mui/material";
+import { Alert, AppBar, Box, Button, Container, Stack, Toolbar, Typography } from "@mui/material";
 import { useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
-import { apiClient, getCsrfCookie } from "../services/api";
+import { IS_DEMO_MODE, TV_DISPLAY_URL, apiClient, getCsrfCookie } from "../services/api";
 
 interface StaffLayoutProps {
   title: string;
@@ -53,11 +53,30 @@ export function StaffLayout({ title, children }: StaffLayoutProps) {
               </Button>
             ))}
           </Stack>
-          <Button color="inherit" variant="outlined" size="small" onClick={handleLogout}>
-            Sign Out
-          </Button>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Button
+              component="a"
+              href={TV_DISPLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              color="inherit"
+              variant="outlined"
+              size="small"
+            >
+              Open TV Display
+            </Button>
+            <Button color="inherit" variant="outlined" size="small" onClick={handleLogout}>
+              Sign Out
+            </Button>
+          </Stack>
         </Toolbar>
       </AppBar>
+      {IS_DEMO_MODE && (
+        <Alert severity="info" sx={{ borderRadius: 0 }}>
+          GitHub Pages Static Demo Mode (Same-Browser Sync via BroadcastChannel · Fictional Data).
+          Open <strong>TV Display</strong> in a second tab/window on this browser to test live pairing &amp; voice announcements.
+        </Alert>
+      )}
       <Container maxWidth="xl" sx={{ py: 3 }}>
         <Typography variant="h5" fontWeight={700} sx={{ mb: 2 }}>
           {title}

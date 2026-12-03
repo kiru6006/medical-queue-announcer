@@ -36,12 +36,14 @@ jobs:
         working-directory: frontend/staff-web
         env:
           VITE_BASE_PATH: /medical-queue-announcer/
+          VITE_DEMO_MODE: "true"
         run: npm ci && npm run build
 
       - name: Build tv-display for GitHub Pages
         working-directory: frontend/tv-display
         env:
           VITE_BASE_PATH: /medical-queue-announcer/tv/
+          VITE_DEMO_MODE: "true"
         run: npm ci && npm run build
 
       - name: Assemble Pages artifact
