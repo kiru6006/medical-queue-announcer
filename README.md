@@ -1,0 +1,49 @@
+# Medicall Queue
+
+Database-driven, real-time patient queue management, voice announcement, and live television display system for clinics and multi-doctor outpatient departments.
+
+## Requirements & Specifications
+
+- Functional Baseline: [medical-queue-BRD.md](medical-queue-BRD.md)
+- Engineering Spec & Gates: [medical-SPEC.md](medical-SPEC.md)
+- Requirements Traceability: [docs/requirements/TRACEABILITY.md](docs/requirements/TRACEABILITY.md)
+- Pinned Dependency Versions: [docs/DOC-19-DEPENDENCY-VERSIONS.md](docs/DOC-19-DEPENDENCY-VERSIONS.md)
+
+## Approved Architecture Decisions (ADR-0001)
+
+| Area | Decision |
+|---|---|
+| **Database** | PostgreSQL 16 (source of truth), SQLAlchemy 2.x async + `asyncpg`, Alembic migrations, transactional outbox |
+| **Backend** | Python 3.12 (`uv` lockfile), FastAPI, Pydantic v2, Argon2, OpenTelemetry, `prometheus-client` |
+| **Frontend** | Separate builds & auth scopes: `frontend/staff-web` (React, TS strict, Vite, MUI, AG Grid Community, TanStack Query, Zustand, RHF+Zod, `openapi-fetch`) and `frontend/tv-display` (minimal React + TS Vite, zero component library) |
+| **Real-time** | Authenticated, Origin-validated WebSocket hub with per-room/per-zone sequence numbers, snapshot+cursor sync, heartbeat |
+| **Staff Auth** | Session cookies + CSRF protection, backend-enforced RBAC across 8 roles |
+| **Privacy Defaults** | `TOKEN_ONLY` default display/announcement mode; server-side masking before payload leaves backend; Patient-ID off by default (policy + consent gated); zero PHI in logs/metrics/fixtures |
+| **Redis** | Optional (in-process outbox dispatcher default) |
+| **Timezone** | `Asia/Kolkata` default; daily token reset at `00:00` local time without deleting history |
+
+## Target Monorepo Layout
+
+```text
+├── backend/              # FastAPI layered app (api -> application -> domain -> repositories)
+├── frontend/
+│   ├── staff-web/        # Staff operations console
+│   └── tv-display/       # Standalone read-only TV display + TTS audio client
+├── packages/
+│   └── api-client/       # Generated OpenAPI TypeScript types & client
+├── docs/                 # TRACEABILITY.md and DOC-01..DOC-19
+├── scripts/              # Fictional seed data, backup/restore, dev utilities
+├── docker/               # Container build files
+├── docker-compose.yml    # PostgreSQL 16 + services
+└── .env.example
+```
+
+## Build Gates Status
+
+- [x] **Phase 0**: Repo initialization, traceability matrix, dependency version pinning
+- [ ] **Gate 1**: Foundation (monorepo scaffold, PostgreSQL schema/migrations, auth, RBAC, OpenAPI/TS client)
+- [ ] **Gate 2**: Core queue workflow (patients, CSV/XLSX import, atomic tokens, state machine, idempotency, staff UI)
+- [ ] **Gate 3**: Live TV & audio (transactional outbox, WS hub, device pairing, TV layouts, serialized TTS per zone, E2E)
+- [ ] **Gate 4**: Operational features (multi-doctor/zone admin, nurse console, transfers/holds/no-show, reports, alerts)
+- [ ] **Gate 5**: Security, reliability & observability (STRIDE, append-only audit, OTel, Prometheus, backup/restore, Locust)
+- [ ] **Gate 6**: Pilot preparation (docs, manuals, required manual hardware/voice verification checklist)
