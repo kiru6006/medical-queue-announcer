@@ -7,6 +7,8 @@ const LoginPage = lazy(() => import("./pages/LoginPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const ReceptionPage = lazy(() => import("./pages/ReceptionPage"));
 const DoctorConsolePage = lazy(() => import("./pages/DoctorConsolePage"));
+const NurseConsolePage = lazy(() => import("./pages/NurseConsolePage"));
+const ReportsPage = lazy(() => import("./pages/ReportsPage"));
 
 const theme = createTheme({
   palette: {
@@ -32,6 +34,8 @@ export function App() {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/reception" element={<ReceptionPage />} />
               <Route path="/doctor-console" element={<DoctorConsolePage />} />
+              <Route path="/nurse-console" element={<NurseConsolePage />} />
+              <Route path="/reports" element={<ReportsPage />} />
               <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
           </Suspense>

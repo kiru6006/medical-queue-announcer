@@ -13,7 +13,9 @@ from app.api.v1.displays import router as displays_router
 from app.api.v1.health import router as health_router
 from app.api.v1.hospitals import router as hospitals_router
 from app.api.v1.patients import router as patients_router
+from app.api.v1.queue_ops import router as queue_ops_router
 from app.api.v1.queues import router as queues_router
+from app.api.v1.reports import router as reports_router
 from app.api.v1.ws import router as ws_router
 from app.core.config import Settings, get_settings
 from app.core.database import build_engine, build_session_factory
@@ -100,6 +102,8 @@ def create_app(
     app.include_router(patients_router)
     app.include_router(appointments_router)
     app.include_router(queues_router)
+    app.include_router(queue_ops_router)
+    app.include_router(reports_router)
     app.include_router(displays_router)
     app.include_router(ws_router)
 

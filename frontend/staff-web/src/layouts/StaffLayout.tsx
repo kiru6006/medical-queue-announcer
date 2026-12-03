@@ -11,8 +11,10 @@ interface StaffLayoutProps {
 
 const NAV_ITEMS = [
   { label: "Dashboard", path: "/dashboard" },
-  { label: "Reception & Patients", path: "/reception" },
+  { label: "Reception", path: "/reception" },
   { label: "Doctor Console", path: "/doctor-console" },
+  { label: "Nurse Console", path: "/nurse-console" },
+  { label: "Reports & Alerts", path: "/reports" },
 ];
 
 export function StaffLayout({ title, children }: StaffLayoutProps) {

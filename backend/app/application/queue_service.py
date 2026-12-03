@@ -446,6 +446,20 @@ class QueueService:
                 code="HOSPITAL_NOT_FOUND",
                 message="Hospital not found",
             )
+        doctor = await self._repo.get_doctor(principal.hospital_id, doctor_id)
+        if doctor is None:
+            raise AppError(
+                status_code=status.HTTP_404_NOT_FOUND,
+                code="DOCTOR_NOT_FOUND",
+                message="Doctor not found",
+            )
+        if doctor.availability_status in {"ON_BREAK", "UNAVAILABLE", "CONSULTATION_CLOSED"}:
+            raise AppError(
+                status_code=status.HTTP_409_CONFLICT,
+                code="DOCTOR_UNAVAILABLE",
+                message=f"Doctor is currently {doctor.availability_status}",
+            )
+
         svc_date = _clinic_today(hospital.timezone)
         entry = await self._repo.pick_next_waiting_entry(
             hospital_id=principal.hospital_id,

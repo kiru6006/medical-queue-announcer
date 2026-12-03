@@ -414,6 +414,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/queue-entries/{entry_id}/priority": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Override Priority */
+        post: operations["override_priority_api_v1_queue_entries__entry_id__priority_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hold Patient */
+        post: operations["hold_patient_api_v1_queue_entries__entry_id__hold_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/no-show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark No Show */
+        post: operations["mark_no_show_api_v1_queue_entries__entry_id__no_show_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/requeue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Requeue Patient */
+        post: operations["requeue_patient_api_v1_queue_entries__entry_id__requeue_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Transfer Patient */
+        post: operations["transfer_patient_api_v1_queue_entries__entry_id__transfer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctors/{doctor_id}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Doctor Availability */
+        patch: operations["update_doctor_availability_api_v1_doctors__doctor_id__availability_patch"];
+        trace?: never;
+    };
+    "/api/v1/reports/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Operational Report */
+        get: operations["get_operational_report_api_v1_reports_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Operational Report Csv */
+        get: operations["export_operational_report_csv_api_v1_reports_export_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Alerts */
+        get: operations["list_alerts_api_v1_alerts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_key}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Alert */
+        post: operations["resolve_alert_api_v1_alerts__alert_key__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/displays": {
         parameters: {
             query?: never;
@@ -541,6 +711,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AlertResolveRequest */
+        AlertResolveRequest: {
+            /** Resolution Note */
+            resolution_note: string;
+        };
+        /** AlertResolveResponse */
+        AlertResolveResponse: {
+            /** Alert Key */
+            alert_key: string;
+            /**
+             * Status
+             * @default RESOLVED
+             */
+            status: string;
+            /**
+             * Resolved At
+             * Format: date-time
+             */
+            resolved_at: string;
+        };
         /** AnnouncementAckRequest */
         AnnouncementAckRequest: {
             status: components["schemas"]["PlaybackStatus"];
@@ -758,6 +948,29 @@ export interface components {
             /** Upcoming */
             upcoming: components["schemas"]["MaskedQueueItem"][];
         };
+        /**
+         * DoctorAvailability
+         * @enum {string}
+         */
+        DoctorAvailability: "AVAILABLE" | "BUSY" | "ON_BREAK" | "UNAVAILABLE" | "CONSULTATION_CLOSED";
+        /** DoctorAvailabilityRequest */
+        DoctorAvailabilityRequest: {
+            availability_status: components["schemas"]["DoctorAvailability"];
+        };
+        /** DoctorReportItem */
+        DoctorReportItem: {
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Doctor Name */
+            doctor_name: string;
+            /** Served Count */
+            served_count: number;
+            /** Waiting Count */
+            waiting_count: number;
+        };
         /** DoctorResponse */
         DoctorResponse: {
             /**
@@ -848,6 +1061,13 @@ export interface components {
             allow_patient_id_on_display: boolean;
             /** Is Active */
             is_active: boolean;
+        };
+        /** HourlyArrivalItem */
+        HourlyArrivalItem: {
+            /** Hour */
+            hour: number;
+            /** Count */
+            count: number;
         };
         /** ImportConfirmRequest */
         ImportConfirmRequest: {
@@ -963,6 +1183,70 @@ export interface components {
             recall_count: number;
             /** Called At */
             called_at: string | null;
+        };
+        /** OperationalAlertItem */
+        OperationalAlertItem: {
+            /** Alert Key */
+            alert_key: string;
+            /** Severity */
+            severity: string;
+            /** Category */
+            category: string;
+            /** Message */
+            message: string;
+            /** Owner Role */
+            owner_role: string;
+            /** Status */
+            status: string;
+            /**
+             * Detected At
+             * Format: date-time
+             */
+            detected_at: string;
+        };
+        /** OperationalReportResponse */
+        OperationalReportResponse: {
+            /**
+             * Service Date
+             * Format: date
+             */
+            service_date: string;
+            /** Total Appointments */
+            total_appointments: number;
+            /** Checked In Count */
+            checked_in_count: number;
+            /** Waiting Count */
+            waiting_count: number;
+            /** Called Count */
+            called_count: number;
+            /** In Consultation Count */
+            in_consultation_count: number;
+            /** Completed Count */
+            completed_count: number;
+            /** No Show Count */
+            no_show_count: number;
+            /** Avg Wait Seconds */
+            avg_wait_seconds: number | null;
+            /** Median Wait Seconds */
+            median_wait_seconds: number | null;
+            /** P90 Wait Seconds */
+            p90_wait_seconds: number | null;
+            /** Longest Current Wait Seconds */
+            longest_current_wait_seconds: number | null;
+            /** Avg Consultation Seconds */
+            avg_consultation_seconds: number | null;
+            /** No Show Rate */
+            no_show_rate: number;
+            /** Recall Rate */
+            recall_rate: number;
+            /** Announcement Failure Rate */
+            announcement_failure_rate: number;
+            /** Offline Displays Count */
+            offline_displays_count: number;
+            /** Patients Served Per Doctor */
+            patients_served_per_doctor: components["schemas"]["DoctorReportItem"][];
+            /** Hourly Arrivals */
+            hourly_arrivals: components["schemas"]["HourlyArrivalItem"][];
         };
         /** PairDeviceRequest */
         PairDeviceRequest: {
@@ -1103,6 +1387,13 @@ export interface components {
          * @enum {string}
          */
         PlaybackStatus: "PENDING" | "STARTED" | "COMPLETED" | "FAILED" | "DELIVERY_UNKNOWN";
+        /** PriorityOverrideRequest */
+        PriorityOverrideRequest: {
+            /** Priority Level */
+            priority_level: number;
+            /** Reason */
+            reason: string;
+        };
         /**
          * PrivacyMode
          * @enum {string}
@@ -1233,6 +1524,16 @@ export interface components {
             is_active: boolean;
             /** Roles */
             roles: string[];
+        };
+        /** TransferRequest */
+        TransferRequest: {
+            /**
+             * Target Doctor Id
+             * Format: uuid
+             */
+            target_doctor_id: string;
+            /** Reason */
+            reason: string;
         };
         /** UserPrincipalResponse */
         UserPrincipalResponse: {
@@ -2031,6 +2332,333 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    override_priority_api_v1_queue_entries__entry_id__priority_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PriorityOverrideRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hold_patient_api_v1_queue_entries__entry_id__hold_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QueueActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mark_no_show_api_v1_queue_entries__entry_id__no_show_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QueueActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    requeue_patient_api_v1_queue_entries__entry_id__requeue_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QueueActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transfer_patient_api_v1_queue_entries__entry_id__transfer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_doctor_availability_api_v1_doctors__doctor_id__availability_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DoctorAvailabilityRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_operational_report_api_v1_reports_summary_get: {
+        parameters: {
+            query?: {
+                service_date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperationalReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_operational_report_csv_api_v1_reports_export_csv_get: {
+        parameters: {
+            query?: {
+                service_date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_alerts_api_v1_alerts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperationalAlertItem"][];
+                };
+            };
+        };
+    };
+    resolve_alert_api_v1_alerts__alert_key__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                alert_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertResolveRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertResolveResponse"];
                 };
             };
             /** @description Validation Error */

@@ -118,3 +118,31 @@ export function LayoutMultiDoctor({ snapshot }: { snapshot: SnapshotData }) {
     </table>
   );
 }
+
+export function LayoutSplitScreen({ snapshot }: { snapshot: SnapshotData }) {
+  const active = snapshot.now_calling[0] ?? null;
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
+      <div>
+        {active ? (
+          <LayoutHighlight item={active} />
+        ) : (
+          <section
+            style={{
+              background: "#0f172a",
+              borderRadius: "1rem",
+              padding: "3rem",
+              textAlign: "center",
+              color: "#94a3b8",
+            }}
+          >
+            Waiting for next patient call...
+          </section>
+        )}
+      </div>
+      <div>
+        <LayoutMultiDoctor snapshot={snapshot} />
+      </div>
+    </div>
+  );
+}

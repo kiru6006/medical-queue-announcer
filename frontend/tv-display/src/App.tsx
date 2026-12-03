@@ -8,6 +8,7 @@ import {
   LayoutDisconnected,
   LayoutHighlight,
   LayoutMultiDoctor,
+  LayoutSplitScreen,
   type SnapshotData,
 } from "./layouts/DisplayLayouts";
 import { DisplayEventProcessor, type DisplayEventEnvelope } from "./sync/eventProcessor";
@@ -297,7 +298,9 @@ export function App() {
 
       {connectionState !== "CONNECTED" && !snapshot ? (
         <LayoutDisconnected message="Waiting for live connection to clinic queue server..." />
-      ) : snapshot?.layout_mode === "LAYOUT_B" ? (
+      ) : snapshot?.layout_mode === "LAYOUT_F" ? (
+        <LayoutSplitScreen snapshot={snapshot} />
+      ) : snapshot?.layout_mode === "LAYOUT_B" || snapshot?.layout_mode === "LAYOUT_D" ? (
         <LayoutMultiDoctor snapshot={snapshot} />
       ) : firstCalling ? (
         <LayoutHighlight item={firstCalling} />

@@ -1233,6 +1233,520 @@
         }
       }
     },
+    "/api/v1/queue-entries/{entry_id}/priority": {
+      "post": {
+        "tags": [
+          "queue-operations"
+        ],
+        "summary": "Override Priority",
+        "operationId": "override_priority_api_v1_queue_entries__entry_id__priority_post",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriorityOverrideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queue-entries/{entry_id}/hold": {
+      "post": {
+        "tags": [
+          "queue-operations"
+        ],
+        "summary": "Hold Patient",
+        "operationId": "hold_patient_api_v1_queue_entries__entry_id__hold_post",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/QueueActionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queue-entries/{entry_id}/no-show": {
+      "post": {
+        "tags": [
+          "queue-operations"
+        ],
+        "summary": "Mark No Show",
+        "operationId": "mark_no_show_api_v1_queue_entries__entry_id__no_show_post",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/QueueActionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queue-entries/{entry_id}/requeue": {
+      "post": {
+        "tags": [
+          "queue-operations"
+        ],
+        "summary": "Requeue Patient",
+        "operationId": "requeue_patient_api_v1_queue_entries__entry_id__requeue_post",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/QueueActionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queue-entries/{entry_id}/transfer": {
+      "post": {
+        "tags": [
+          "queue-operations"
+        ],
+        "summary": "Transfer Patient",
+        "operationId": "transfer_patient_api_v1_queue_entries__entry_id__transfer_post",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/doctors/{doctor_id}/availability": {
+      "patch": {
+        "tags": [
+          "queue-operations"
+        ],
+        "summary": "Update Doctor Availability",
+        "operationId": "update_doctor_availability_api_v1_doctors__doctor_id__availability_patch",
+        "parameters": [
+          {
+            "name": "doctor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Doctor Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoctorAvailabilityRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoctorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/summary": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Get Operational Report",
+        "operationId": "get_operational_report_api_v1_reports_summary_get",
+        "parameters": [
+          {
+            "name": "service_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Service Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationalReportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/export.csv": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Export Operational Report Csv",
+        "operationId": "export_operational_report_csv_api_v1_reports_export_csv_get",
+        "parameters": [
+          {
+            "name": "service_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Service Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "List Alerts",
+        "operationId": "list_alerts_api_v1_alerts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OperationalAlertItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Alerts Api V1 Alerts Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_key}/resolve": {
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Resolve Alert",
+        "operationId": "resolve_alert_api_v1_alerts__alert_key__resolve_post",
+        "parameters": [
+          {
+            "name": "alert_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Alert Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertResolveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertResolveResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/displays": {
       "get": {
         "tags": [
@@ -1598,6 +2112,45 @@
   },
   "components": {
     "schemas": {
+      "AlertResolveRequest": {
+        "properties": {
+          "resolution_note": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Resolution Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resolution_note"
+        ],
+        "title": "AlertResolveRequest"
+      },
+      "AlertResolveResponse": {
+        "properties": {
+          "alert_key": {
+            "type": "string",
+            "title": "Alert Key"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "RESOLVED"
+          },
+          "resolved_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Resolved At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_key",
+          "resolved_at"
+        ],
+        "title": "AlertResolveResponse"
+      },
       "AnnouncementAckRequest": {
         "properties": {
           "status": {
@@ -2153,6 +2706,58 @@
         ],
         "title": "DisplaySnapshotResponse"
       },
+      "DoctorAvailability": {
+        "type": "string",
+        "enum": [
+          "AVAILABLE",
+          "BUSY",
+          "ON_BREAK",
+          "UNAVAILABLE",
+          "CONSULTATION_CLOSED"
+        ],
+        "title": "DoctorAvailability"
+      },
+      "DoctorAvailabilityRequest": {
+        "properties": {
+          "availability_status": {
+            "$ref": "#/components/schemas/DoctorAvailability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "availability_status"
+        ],
+        "title": "DoctorAvailabilityRequest"
+      },
+      "DoctorReportItem": {
+        "properties": {
+          "doctor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Doctor Id"
+          },
+          "doctor_name": {
+            "type": "string",
+            "title": "Doctor Name"
+          },
+          "served_count": {
+            "type": "integer",
+            "title": "Served Count"
+          },
+          "waiting_count": {
+            "type": "integer",
+            "title": "Waiting Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doctor_id",
+          "doctor_name",
+          "served_count",
+          "waiting_count"
+        ],
+        "title": "DoctorReportItem"
+      },
       "DoctorResponse": {
         "properties": {
           "id": {
@@ -2361,6 +2966,24 @@
           "is_active"
         ],
         "title": "HospitalResponse"
+      },
+      "HourlyArrivalItem": {
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "title": "Hour"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour",
+          "count"
+        ],
+        "title": "HourlyArrivalItem"
       },
       "ImportConfirmRequest": {
         "properties": {
@@ -2738,6 +3361,195 @@
           "called_at"
         ],
         "title": "MaskedQueueItem"
+      },
+      "OperationalAlertItem": {
+        "properties": {
+          "alert_key": {
+            "type": "string",
+            "title": "Alert Key"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "owner_role": {
+            "type": "string",
+            "title": "Owner Role"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "detected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Detected At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_key",
+          "severity",
+          "category",
+          "message",
+          "owner_role",
+          "status",
+          "detected_at"
+        ],
+        "title": "OperationalAlertItem"
+      },
+      "OperationalReportResponse": {
+        "properties": {
+          "service_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Service Date"
+          },
+          "total_appointments": {
+            "type": "integer",
+            "title": "Total Appointments"
+          },
+          "checked_in_count": {
+            "type": "integer",
+            "title": "Checked In Count"
+          },
+          "waiting_count": {
+            "type": "integer",
+            "title": "Waiting Count"
+          },
+          "called_count": {
+            "type": "integer",
+            "title": "Called Count"
+          },
+          "in_consultation_count": {
+            "type": "integer",
+            "title": "In Consultation Count"
+          },
+          "completed_count": {
+            "type": "integer",
+            "title": "Completed Count"
+          },
+          "no_show_count": {
+            "type": "integer",
+            "title": "No Show Count"
+          },
+          "avg_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Wait Seconds"
+          },
+          "median_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Wait Seconds"
+          },
+          "p90_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 Wait Seconds"
+          },
+          "longest_current_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longest Current Wait Seconds"
+          },
+          "avg_consultation_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Consultation Seconds"
+          },
+          "no_show_rate": {
+            "type": "number",
+            "title": "No Show Rate"
+          },
+          "recall_rate": {
+            "type": "number",
+            "title": "Recall Rate"
+          },
+          "announcement_failure_rate": {
+            "type": "number",
+            "title": "Announcement Failure Rate"
+          },
+          "offline_displays_count": {
+            "type": "integer",
+            "title": "Offline Displays Count"
+          },
+          "patients_served_per_doctor": {
+            "items": {
+              "$ref": "#/components/schemas/DoctorReportItem"
+            },
+            "type": "array",
+            "title": "Patients Served Per Doctor"
+          },
+          "hourly_arrivals": {
+            "items": {
+              "$ref": "#/components/schemas/HourlyArrivalItem"
+            },
+            "type": "array",
+            "title": "Hourly Arrivals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service_date",
+          "total_appointments",
+          "checked_in_count",
+          "waiting_count",
+          "called_count",
+          "in_consultation_count",
+          "completed_count",
+          "no_show_count",
+          "avg_wait_seconds",
+          "median_wait_seconds",
+          "p90_wait_seconds",
+          "longest_current_wait_seconds",
+          "avg_consultation_seconds",
+          "no_show_rate",
+          "recall_rate",
+          "announcement_failure_rate",
+          "offline_displays_count",
+          "patients_served_per_doctor",
+          "hourly_arrivals"
+        ],
+        "title": "OperationalReportResponse"
       },
       "PairDeviceRequest": {
         "properties": {
@@ -3179,6 +3991,28 @@
         ],
         "title": "PlaybackStatus"
       },
+      "PriorityOverrideRequest": {
+        "properties": {
+          "priority_level": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Priority Level"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "priority_level",
+          "reason"
+        ],
+        "title": "PriorityOverrideRequest"
+      },
       "PrivacyMode": {
         "type": "string",
         "enum": [
@@ -3498,6 +4332,27 @@
           "roles"
         ],
         "title": "StaffUserSummaryResponse"
+      },
+      "TransferRequest": {
+        "properties": {
+          "target_doctor_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Target Doctor Id"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target_doctor_id",
+          "reason"
+        ],
+        "title": "TransferRequest"
       },
       "UserPrincipalResponse": {
         "properties": {
