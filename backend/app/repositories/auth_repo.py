@@ -1,3 +1,4 @@
+import hashlib
 import uuid
 from datetime import UTC, datetime
 
@@ -97,6 +98,26 @@ class AuthRepository:
         outcome: str = "SUCCESS",
         metadata: dict[str, object] | None = None,
     ) -> AuditEvent:
+        last_stmt = (
+            select(AuditEvent.entry_hash)
+            .where(AuditEvent.hospital_id == hospital_id)
+            .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
+            .limit(1)
+        )
+        prev_hash = (await self._session.execute(last_stmt)).scalar_one_or_none()
+        now = datetime.now(UTC)
+        raw = "|".join(
+            [
+                prev_hash or "GENESIS",
+                str(hospital_id),
+                action,
+                entity_type,
+                entity_id or "",
+                outcome,
+                now.isoformat(),
+            ]
+        )
+        entry_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         event = AuditEvent(
             hospital_id=hospital_id,
             actor_user_id=actor_user_id,
@@ -106,6 +127,9 @@ class AuthRepository:
             entity_id=entity_id,
             outcome=outcome,
             metadata_json=metadata or {},
+            prev_hash=prev_hash,
+            entry_hash=entry_hash,
+            created_at=now,
         )
         self._session.add(event)
         await self._session.flush()

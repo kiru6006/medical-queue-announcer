@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.api.v1.appointments import router as appointments_router
+from app.api.v1.audit import router as audit_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.displays import router as displays_router
 from app.api.v1.health import router as health_router
@@ -20,6 +21,8 @@ from app.api.v1.ws import router as ws_router
 from app.core.config import Settings, get_settings
 from app.core.database import build_engine, build_session_factory
 from app.core.errors import register_exception_handlers
+from app.core.security_middleware import RateLimitMiddleware, SecurityHeadersMiddleware
+from app.core.telemetry import MetricsMiddleware, configure_telemetry, metrics_router
 from app.event_engine.outbox_dispatcher import OutboxDispatcher
 from app.event_engine.ws_hub import DisplayWebSocketHub
 
@@ -86,6 +89,13 @@ def create_app(
     app.state.ws_hub = ws_hub
     app.state.outbox_dispatcher = dispatcher
 
+    app.add_middleware(SecurityHeadersMiddleware, settings=app_settings)
+    app.add_middleware(MetricsMiddleware)
+    app.add_middleware(
+        RateLimitMiddleware,
+        max_requests=500 if app_settings.app_env == "test" else 120,
+        window_seconds=60,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=app_settings.cors_origin_list,
@@ -95,8 +105,10 @@ def create_app(
     )
 
     register_exception_handlers(app)
+    configure_telemetry(app)
 
     app.include_router(health_router)
+    app.include_router(metrics_router)
     app.include_router(auth_router)
     app.include_router(hospitals_router)
     app.include_router(patients_router)
@@ -104,6 +116,7 @@ def create_app(
     app.include_router(queues_router)
     app.include_router(queue_ops_router)
     app.include_router(reports_router)
+    app.include_router(audit_router)
     app.include_router(displays_router)
     app.include_router(ws_router)
 

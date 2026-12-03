@@ -45,5 +45,5 @@ Database-driven, real-time patient queue management, voice announcement, and liv
 - [x] **Gate 2**: Core queue workflow (patients, CSV/XLSX import/export, atomic tokens, state machine, idempotency, Reception & Doctor UIs, CI Postgres 16 + GitHub Pages workflows)
 - [x] **Gate 3**: Live TV & audio (backend privacy masker, transactional outbox dispatcher + restart recovery, WS hub, device pairing, masked snapshot, TV layouts A/B/C/E/G, serialized per-zone TTS queue, staff speaker fallback)
 - [x] **Gate 4**: Operational features (priority overrides with reason codes, hold/no-show/requeue/transfer, doctor availability, TV layouts D/F, Nurse Console, SQL reports + CSV export, live operational alerts)
-- [ ] **Gate 5**: Security, reliability & observability (STRIDE, append-only audit, OTel, Prometheus, backup/restore, Locust)
+- [x] **Gate 5**: Security, reliability & observability (STRIDE `DOC-11`, security headers, rate limiter, append-only audit hash chain + PG trigger, OpenTelemetry, PHI-free `/metrics`, PG backup/restore/verify scripts, Locust load profile)
 - [ ] **Gate 6**: Pilot preparation (docs, manuals, required manual hardware/voice verification checklist)
