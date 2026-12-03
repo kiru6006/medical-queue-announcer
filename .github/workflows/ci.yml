@@ -71,6 +71,6 @@ jobs:
         working-directory: frontend/staff-web
         run: npm ci && npm run build
 
-      - name: Build tv-display
+      - name: Test & build tv-display
         working-directory: frontend/tv-display
-        run: npm ci && npm run build
+        run: npm ci && npm test && npm run build

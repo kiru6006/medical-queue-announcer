@@ -161,6 +161,21 @@ export default function DoctorConsolePage() {
     await refreshQueue();
   };
 
+  const handleLocalSpeakerFallback = () => {
+    if (!activeEntry || !("speechSynthesis" in window)) {
+      setStatusBanner({
+        severity: "error",
+        text: "Browser speech synthesis unavailable on this workstation.",
+      });
+      return;
+    }
+    const text = `Attention please. Token ${activeEntry.token_number}, please proceed to the consultation room. Thank you.`;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-IN";
+    window.speechSynthesis.speak(utterance);
+    setStatusBanner({ severity: "info", text: `Manual speaker fallback played: ${text}` });
+  };
+
   return (
     <StaffLayout title="Doctor Consultation Console">
       <Stack spacing={3}>
@@ -208,6 +223,9 @@ export default function DoctorConsolePage() {
                     </Button>
                     <Button variant="outlined" size="large" onClick={handleRecall}>
                       Repeat Announcement
+                    </Button>
+                    <Button variant="outlined" color="secondary" size="large" onClick={handleLocalSpeakerFallback}>
+                      Speak Locally (Fallback)
                     </Button>
                     <Button variant="outlined" color="warning" size="large" onClick={handleUndo}>
                       Undo Call

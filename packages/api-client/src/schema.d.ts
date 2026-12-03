@@ -414,10 +414,154 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/displays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Displays */
+        get: operations["list_displays_api_v1_displays_get"];
+        put?: never;
+        /** Create Display */
+        post: operations["create_display_api_v1_displays_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/displays/{display_id}/pairing-code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Issue Pairing Code */
+        post: operations["issue_pairing_code_api_v1_displays__display_id__pairing_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/displays/{display_id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke Display */
+        post: operations["revoke_display_api_v1_displays__display_id__revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/displays/pair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pair Display */
+        post: operations["pair_display_api_v1_displays_pair_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/displays/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Display Snapshot
+         * @description Derives display identity strictly from device credential, never from path.
+         */
+        get: operations["get_display_snapshot_api_v1_displays_snapshot_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/displays/heartbeat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Display Heartbeat */
+        post: operations["display_heartbeat_api_v1_displays_heartbeat_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements/{announcement_event_id}/ack": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledge Announcement */
+        post: operations["acknowledge_announcement_api_v1_announcements__announcement_event_id__ack_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnnouncementAckRequest */
+        AnnouncementAckRequest: {
+            status: components["schemas"]["PlaybackStatus"];
+            /** Error Message */
+            error_message?: string | null;
+        };
+        /** AnnouncementAckResponse */
+        AnnouncementAckResponse: {
+            /**
+             * Announcement Event Id
+             * Format: uuid
+             */
+            announcement_event_id: string;
+            /**
+             * Display Device Id
+             * Format: uuid
+             */
+            display_device_id: string;
+            /** Status */
+            status: string;
+        };
         /** AppointmentCreateRequest */
         AppointmentCreateRequest: {
             /**
@@ -523,6 +667,97 @@ export interface components {
             completed_entry: components["schemas"]["QueueEntryResponse"];
             next_called_entry?: components["schemas"]["QueueEntryResponse"] | null;
         };
+        /** DisplayCreateRequest */
+        DisplayCreateRequest: {
+            /** Display Code */
+            display_code: string;
+            /** Name */
+            name: string;
+            /** Department Id */
+            department_id?: string | null;
+            /** Waiting Area Id */
+            waiting_area_id?: string | null;
+            /** Audio Zone Id */
+            audio_zone_id?: string | null;
+            /** Room Ids */
+            room_ids?: string[];
+            /**
+             * Layout Mode
+             * @default LAYOUT_A
+             */
+            layout_mode: string;
+            /** @default TOKEN_ONLY */
+            privacy_mode: components["schemas"]["PrivacyMode"];
+            /**
+             * Is Primary Audio
+             * @default false
+             */
+            is_primary_audio: boolean;
+        };
+        /** DisplayResponse */
+        DisplayResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Display Code */
+            display_code: string;
+            /** Name */
+            name: string;
+            /** Layout Mode */
+            layout_mode: string;
+            /** Privacy Mode */
+            privacy_mode: string;
+            /** Is Primary Audio */
+            is_primary_audio: boolean;
+            /** Audio Enabled */
+            audio_enabled: boolean;
+            /** Status */
+            status: string;
+            /** Room Ids */
+            room_ids: string[];
+            /** Last Heartbeat At */
+            last_heartbeat_at: string | null;
+            /** Last Error */
+            last_error: string | null;
+        };
+        /** DisplaySnapshotResponse */
+        DisplaySnapshotResponse: {
+            /**
+             * Display Id
+             * Format: uuid
+             */
+            display_id: string;
+            /** Hospital Name */
+            hospital_name: string;
+            /** Display Name */
+            display_name: string;
+            /** Layout Mode */
+            layout_mode: string;
+            /** Privacy Mode */
+            privacy_mode: string;
+            /** Is Primary Audio */
+            is_primary_audio: boolean;
+            /** Fencing Epoch */
+            fencing_epoch: number;
+            /** Latest Sequence */
+            latest_sequence: number;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /** Now Calling */
+            now_calling: components["schemas"]["MaskedQueueItem"][];
+            /** Upcoming */
+            upcoming: components["schemas"]["MaskedQueueItem"][];
+        };
         /** DoctorResponse */
         DoctorResponse: {
             /**
@@ -564,6 +799,33 @@ export interface components {
             status: string;
             /** Database */
             database?: string | null;
+        };
+        /** HeartbeatRequest */
+        HeartbeatRequest: {
+            /**
+             * Audio Enabled
+             * @default false
+             */
+            audio_enabled: boolean;
+            /** Last Error */
+            last_error?: string | null;
+            /** Browser Info */
+            browser_info?: Record<string, never> | null;
+        };
+        /** HeartbeatResponse */
+        HeartbeatResponse: {
+            /**
+             * Display Id
+             * Format: uuid
+             */
+            display_id: string;
+            /** Status */
+            status: string;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
         };
         /** HospitalResponse */
         HospitalResponse: {
@@ -678,6 +940,71 @@ export interface components {
              */
             status: string;
         };
+        /** MaskedQueueItem */
+        MaskedQueueItem: {
+            /**
+             * Queue Entry Id
+             * Format: uuid
+             */
+            queue_entry_id: string;
+            /** Token Number */
+            token_number: string;
+            /** Display Name */
+            display_name: string | null;
+            /** Patient Code */
+            patient_code: string | null;
+            /** Room Number */
+            room_number: string | null;
+            /** Doctor Name */
+            doctor_name: string;
+            /** Status */
+            status: string;
+            /** Recall Count */
+            recall_count: number;
+            /** Called At */
+            called_at: string | null;
+        };
+        /** PairDeviceRequest */
+        PairDeviceRequest: {
+            /** Pairing Code */
+            pairing_code: string;
+        };
+        /** PairDeviceResponse */
+        PairDeviceResponse: {
+            /**
+             * Display Id
+             * Format: uuid
+             */
+            display_id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Display Name */
+            display_name: string;
+            /** Device Token */
+            device_token: string;
+            /** Layout Mode */
+            layout_mode: string;
+            /** Is Primary Audio */
+            is_primary_audio: boolean;
+        };
+        /** PairingCodeResponse */
+        PairingCodeResponse: {
+            /**
+             * Display Id
+             * Format: uuid
+             */
+            display_id: string;
+            /** Pairing Code */
+            pairing_code: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
         /** PatientCreateRequest */
         PatientCreateRequest: {
             /** Patient Code */
@@ -771,6 +1098,11 @@ export interface components {
             patient_id_display_consent?: boolean | null;
             privacy_preference?: components["schemas"]["PrivacyMode"] | null;
         };
+        /**
+         * PlaybackStatus
+         * @enum {string}
+         */
+        PlaybackStatus: "PENDING" | "STARTED" | "COMPLETED" | "FAILED" | "DELIVERY_UNKNOWN";
         /**
          * PrivacyMode
          * @enum {string}
@@ -1699,6 +2031,255 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompleteResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_displays_api_v1_displays_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DisplayResponse"][];
+                };
+            };
+        };
+    };
+    create_display_api_v1_displays_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisplayCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DisplayResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    issue_pairing_code_api_v1_displays__display_id__pairing_code_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                display_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairingCodeResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_display_api_v1_displays__display_id__revoke_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                display_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pair_display_api_v1_displays_pair_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PairDeviceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairDeviceResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_display_snapshot_api_v1_displays_snapshot_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Device-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DisplaySnapshotResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    display_heartbeat_api_v1_displays_heartbeat_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Device-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HeartbeatRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HeartbeatResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    acknowledge_announcement_api_v1_announcements__announcement_event_id__ack_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Device-Token"?: string | null;
+            };
+            path: {
+                announcement_event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnouncementAckRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnouncementAckResponse"];
                 };
             };
             /** @description Validation Error */

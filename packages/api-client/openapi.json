@@ -1232,10 +1232,421 @@
           }
         }
       }
+    },
+    "/api/v1/displays": {
+      "get": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "List Displays",
+        "operationId": "list_displays_api_v1_displays_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DisplayResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Displays Api V1 Displays Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Create Display",
+        "operationId": "create_display_api_v1_displays_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisplayCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisplayResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/displays/{display_id}/pairing-code": {
+      "post": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Issue Pairing Code",
+        "operationId": "issue_pairing_code_api_v1_displays__display_id__pairing_code_post",
+        "parameters": [
+          {
+            "name": "display_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Display Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairingCodeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/displays/{display_id}/revoke": {
+      "post": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Revoke Display",
+        "operationId": "revoke_display_api_v1_displays__display_id__revoke_post",
+        "parameters": [
+          {
+            "name": "display_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Display Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/displays/pair": {
+      "post": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Pair Display",
+        "operationId": "pair_display_api_v1_displays_pair_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairDeviceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairDeviceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/displays/snapshot": {
+      "get": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Get Display Snapshot",
+        "description": "Derives display identity strictly from device credential, never from path.",
+        "operationId": "get_display_snapshot_api_v1_displays_snapshot_get",
+        "parameters": [
+          {
+            "name": "X-Device-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisplaySnapshotResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/displays/heartbeat": {
+      "post": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Display Heartbeat",
+        "operationId": "display_heartbeat_api_v1_displays_heartbeat_post",
+        "parameters": [
+          {
+            "name": "X-Device-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeartbeatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/announcements/{announcement_event_id}/ack": {
+      "post": {
+        "tags": [
+          "displays"
+        ],
+        "summary": "Acknowledge Announcement",
+        "operationId": "acknowledge_announcement_api_v1_announcements__announcement_event_id__ack_post",
+        "parameters": [
+          {
+            "name": "announcement_event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Announcement Event Id"
+            }
+          },
+          {
+            "name": "X-Device-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnouncementAckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnouncementAckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AnnouncementAckRequest": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/PlaybackStatus"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "AnnouncementAckRequest"
+      },
+      "AnnouncementAckResponse": {
+        "properties": {
+          "announcement_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Announcement Event Id"
+          },
+          "display_device_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Display Device Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "announcement_event_id",
+          "display_device_id",
+          "status"
+        ],
+        "title": "AnnouncementAckResponse"
+      },
       "AppointmentCreateRequest": {
         "properties": {
           "patient_id": {
@@ -1501,6 +1912,247 @@
         ],
         "title": "CompleteResponse"
       },
+      "DisplayCreateRequest": {
+        "properties": {
+          "display_code": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 2,
+            "title": "Display Code"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "department_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Id"
+          },
+          "waiting_area_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiting Area Id"
+          },
+          "audio_zone_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Zone Id"
+          },
+          "room_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Room Ids"
+          },
+          "layout_mode": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Layout Mode",
+            "default": "LAYOUT_A"
+          },
+          "privacy_mode": {
+            "$ref": "#/components/schemas/PrivacyMode",
+            "default": "TOKEN_ONLY"
+          },
+          "is_primary_audio": {
+            "type": "boolean",
+            "title": "Is Primary Audio",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_code",
+          "name"
+        ],
+        "title": "DisplayCreateRequest"
+      },
+      "DisplayResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Hospital Id"
+          },
+          "display_code": {
+            "type": "string",
+            "title": "Display Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "layout_mode": {
+            "type": "string",
+            "title": "Layout Mode"
+          },
+          "privacy_mode": {
+            "type": "string",
+            "title": "Privacy Mode"
+          },
+          "is_primary_audio": {
+            "type": "boolean",
+            "title": "Is Primary Audio"
+          },
+          "audio_enabled": {
+            "type": "boolean",
+            "title": "Audio Enabled"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "room_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Room Ids"
+          },
+          "last_heartbeat_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Heartbeat At"
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hospital_id",
+          "display_code",
+          "name",
+          "layout_mode",
+          "privacy_mode",
+          "is_primary_audio",
+          "audio_enabled",
+          "status",
+          "room_ids",
+          "last_heartbeat_at",
+          "last_error"
+        ],
+        "title": "DisplayResponse"
+      },
+      "DisplaySnapshotResponse": {
+        "properties": {
+          "display_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Display Id"
+          },
+          "hospital_name": {
+            "type": "string",
+            "title": "Hospital Name"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "layout_mode": {
+            "type": "string",
+            "title": "Layout Mode"
+          },
+          "privacy_mode": {
+            "type": "string",
+            "title": "Privacy Mode"
+          },
+          "is_primary_audio": {
+            "type": "boolean",
+            "title": "Is Primary Audio"
+          },
+          "fencing_epoch": {
+            "type": "integer",
+            "title": "Fencing Epoch"
+          },
+          "latest_sequence": {
+            "type": "integer",
+            "title": "Latest Sequence"
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Server Time"
+          },
+          "now_calling": {
+            "items": {
+              "$ref": "#/components/schemas/MaskedQueueItem"
+            },
+            "type": "array",
+            "title": "Now Calling"
+          },
+          "upcoming": {
+            "items": {
+              "$ref": "#/components/schemas/MaskedQueueItem"
+            },
+            "type": "array",
+            "title": "Upcoming"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_id",
+          "hospital_name",
+          "display_name",
+          "layout_mode",
+          "privacy_mode",
+          "is_primary_audio",
+          "fencing_epoch",
+          "latest_sequence",
+          "server_time",
+          "now_calling",
+          "upcoming"
+        ],
+        "title": "DisplaySnapshotResponse"
+      },
       "DoctorResponse": {
         "properties": {
           "id": {
@@ -1601,6 +2253,65 @@
           "status"
         ],
         "title": "HealthResponse"
+      },
+      "HeartbeatRequest": {
+        "properties": {
+          "audio_enabled": {
+            "type": "boolean",
+            "title": "Audio Enabled",
+            "default": false
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          },
+          "browser_info": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Browser Info"
+          }
+        },
+        "type": "object",
+        "title": "HeartbeatRequest"
+      },
+      "HeartbeatResponse": {
+        "properties": {
+          "display_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Display Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Server Time"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_id",
+          "status",
+          "server_time"
+        ],
+        "title": "HeartbeatResponse"
       },
       "HospitalResponse": {
         "properties": {
@@ -1944,6 +2655,169 @@
         },
         "type": "object",
         "title": "LogoutResponse"
+      },
+      "MaskedQueueItem": {
+        "properties": {
+          "queue_entry_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Queue Entry Id"
+          },
+          "token_number": {
+            "type": "string",
+            "title": "Token Number"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "patient_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Code"
+          },
+          "room_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room Number"
+          },
+          "doctor_name": {
+            "type": "string",
+            "title": "Doctor Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "recall_count": {
+            "type": "integer",
+            "title": "Recall Count"
+          },
+          "called_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Called At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "queue_entry_id",
+          "token_number",
+          "display_name",
+          "patient_code",
+          "room_number",
+          "doctor_name",
+          "status",
+          "recall_count",
+          "called_at"
+        ],
+        "title": "MaskedQueueItem"
+      },
+      "PairDeviceRequest": {
+        "properties": {
+          "pairing_code": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 6,
+            "title": "Pairing Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pairing_code"
+        ],
+        "title": "PairDeviceRequest"
+      },
+      "PairDeviceResponse": {
+        "properties": {
+          "display_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Display Id"
+          },
+          "hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Hospital Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "device_token": {
+            "type": "string",
+            "title": "Device Token"
+          },
+          "layout_mode": {
+            "type": "string",
+            "title": "Layout Mode"
+          },
+          "is_primary_audio": {
+            "type": "boolean",
+            "title": "Is Primary Audio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_id",
+          "hospital_id",
+          "display_name",
+          "device_token",
+          "layout_mode",
+          "is_primary_audio"
+        ],
+        "title": "PairDeviceResponse"
+      },
+      "PairingCodeResponse": {
+        "properties": {
+          "display_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Display Id"
+          },
+          "pairing_code": {
+            "type": "string",
+            "title": "Pairing Code"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_id",
+          "pairing_code",
+          "expires_at"
+        ],
+        "title": "PairingCodeResponse"
       },
       "PatientCreateRequest": {
         "properties": {
@@ -2293,6 +3167,17 @@
         },
         "type": "object",
         "title": "PatientUpdateRequest"
+      },
+      "PlaybackStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "STARTED",
+          "COMPLETED",
+          "FAILED",
+          "DELIVERY_UNKNOWN"
+        ],
+        "title": "PlaybackStatus"
       },
       "PrivacyMode": {
         "type": "string",
