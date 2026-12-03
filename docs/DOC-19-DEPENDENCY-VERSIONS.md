@@ -8,7 +8,7 @@ All versions below are exact-pinned targets per [medical-SPEC.md](../medical-SPE
 
 | Tool | Pinned Version | Notes |
 |---|---|---|
-| Python | `3.12.9` | Managed via `uv` (`uv python install 3.12.9`) |
+| Python | `3.12.16` | Verified on local host via `uv` (`/usr/local/opt/python@3.12`) |
 | PostgreSQL | `16.8` | Primary database (`postgres:16.8-alpine` in Docker) |
 | Node.js | `24.11.1` (LTS-compatible; verified on local host) | Frontend builds & Playwright |
 | npm | `11.6.2` | Frontend lockfiles |
@@ -49,6 +49,7 @@ All versions below are exact-pinned targets per [medical-SPEC.md](../medical-SPE
 | `locust` | `2.33.2` | Pilot load testing (Gate 5) |
 | `ruff` | `0.11.2` | Linter & formatter |
 | `mypy` | `1.15.0` | Static type checking |
+| `aiosqlite` | `0.21.0` | Local async unit-test fallback when PG/Docker absent |
 
 ## 3. Frontend — Staff Web (`frontend/staff-web/package.json`)
 

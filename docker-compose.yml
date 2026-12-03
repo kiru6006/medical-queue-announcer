@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16.8-alpine
+    container_name: medicall-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medicall}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medicall_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-medicall_queue}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medicall} -d ${POSTGRES_DB:-medicall_queue}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: medicall-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-medicall}:${POSTGRES_PASSWORD:-medicall_dev_password}@postgres:5432/${POSTGRES_DB:-medicall_queue}
+      APP_ENV: ${APP_ENV:-development}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-32-bytes-min}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Kolkata}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:5174}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  staff-web:
+    build:
+      context: .
+      dockerfile: docker/staff-web.Dockerfile
+    container_name: medicall-staff-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${STAFF_WEB_PORT:-5173}:5173"
+
+  tv-display:
+    build:
+      context: .
+      dockerfile: docker/tv-display.Dockerfile
+    container_name: medicall-tv-display
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${TV_DISPLAY_PORT:-5174}:5174"
+
+volumes:
+  pgdata:
