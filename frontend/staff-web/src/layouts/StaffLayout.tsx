@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: "Reception", path: "/reception" },
   { label: "Doctor Console", path: "/doctor-console" },
   { label: "Nurse Console", path: "/nurse-console" },
+  { label: "Displays", path: "/displays" },
   { label: "Reports & Alerts", path: "/reports" },
 ];
 
