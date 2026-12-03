@@ -140,10 +140,419 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Patients */
+        get: operations["list_patients_api_v1_patients_get"];
+        put?: never;
+        /** Register Patient */
+        post: operations["register_patient_api_v1_patients_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/{patient_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Patient */
+        patch: operations["update_patient_api_v1_patients__patient_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/patients/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Patient Import */
+        post: operations["preview_patient_import_api_v1_patients_import_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/import/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Patient Import */
+        post: operations["confirm_patient_import_api_v1_patients_import_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patients/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Patients Csv */
+        get: operations["export_patients_csv_api_v1_patients_export_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Doctors */
+        get: operations["list_doctors_api_v1_doctors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Rooms */
+        get: operations["list_rooms_api_v1_rooms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Appointments */
+        get: operations["list_appointments_api_v1_appointments_get"];
+        put?: never;
+        /** Create Appointment */
+        post: operations["create_appointment_api_v1_appointments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/{appointment_id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check In Appointment */
+        post: operations["check_in_appointment_api_v1_appointments__appointment_id__check_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queues/{doctor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Doctor Queue */
+        get: operations["get_doctor_queue_api_v1_queues__doctor_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queues/{doctor_id}/call-next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Call Next Patient */
+        post: operations["call_next_patient_api_v1_queues__doctor_id__call_next_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Call Selected Patient */
+        post: operations["call_selected_patient_api_v1_queue_entries__entry_id__call_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/recall": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recall Patient */
+        post: operations["recall_patient_api_v1_queue_entries__entry_id__recall_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo Call */
+        post: operations["undo_call_api_v1_queue_entries__entry_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Consultation */
+        post: operations["start_consultation_api_v1_queue_entries__entry_id__start_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/queue-entries/{entry_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete Consultation */
+        post: operations["complete_consultation_api_v1_queue_entries__entry_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AppointmentCreateRequest */
+        AppointmentCreateRequest: {
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Room Id */
+            room_id?: string | null;
+            /** @default SCHEDULED */
+            appointment_type: components["schemas"]["AppointmentType"];
+            /** Service Date */
+            service_date?: string | null;
+            /** Scheduled Time */
+            scheduled_time?: string | null;
+            /**
+             * Check In Immediately
+             * @default false
+             */
+            check_in_immediately: boolean;
+        };
+        /** AppointmentResponse */
+        AppointmentResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /**
+             * Department Id
+             * Format: uuid
+             */
+            department_id: string;
+            /** Room Id */
+            room_id: string | null;
+            /** Appointment Code */
+            appointment_code: string;
+            /** Appointment Type */
+            appointment_type: string;
+            /**
+             * Service Date
+             * Format: date
+             */
+            service_date: string;
+            /** Scheduled Time */
+            scheduled_time: string | null;
+            /** Status */
+            status: string;
+            /** Checked In At */
+            checked_in_at: string | null;
+            /** Queue Entry Id */
+            queue_entry_id?: string | null;
+            /** Token Number */
+            token_number?: string | null;
+        };
+        /**
+         * AppointmentType
+         * @enum {string}
+         */
+        AppointmentType: "SCHEDULED" | "WALK_IN" | "FOLLOW_UP";
+        /** Body_preview_patient_import_api_v1_patients_import_preview_post */
+        Body_preview_patient_import_api_v1_patients_import_preview_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
+        /** CompleteActionRequest */
+        CompleteActionRequest: {
+            /**
+             * Call Next
+             * @default false
+             */
+            call_next: boolean;
+            /** Room Id */
+            room_id?: string | null;
+            /** Expected Version */
+            expected_version?: number | null;
+        };
+        /** CompleteResponse */
+        CompleteResponse: {
+            completed_entry: components["schemas"]["QueueEntryResponse"];
+            next_called_entry?: components["schemas"]["QueueEntryResponse"] | null;
+        };
+        /** DoctorResponse */
+        DoctorResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Department Id
+             * Format: uuid
+             */
+            department_id: string;
+            /** Default Room Id */
+            default_room_id: string | null;
+            /** Doctor Code */
+            doctor_code: string;
+            /** Full Name */
+            full_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Token Prefix */
+            token_prefix: string;
+            /** Availability Status */
+            availability_status: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -178,6 +587,76 @@ export interface components {
             /** Is Active */
             is_active: boolean;
         };
+        /** ImportConfirmRequest */
+        ImportConfirmRequest: {
+            /** Rows */
+            rows: components["schemas"]["ImportConfirmRow"][];
+        };
+        /** ImportConfirmResponse */
+        ImportConfirmResponse: {
+            /** Inserted Count */
+            inserted_count: number;
+            /** Skipped Duplicate Count */
+            skipped_duplicate_count: number;
+            /** Inserted Patient Codes */
+            inserted_patient_codes: string[];
+            /** Skipped Rows */
+            skipped_rows: {
+                [key: string]: string;
+            }[];
+        };
+        /** ImportConfirmRow */
+        ImportConfirmRow: {
+            /** Patient Code */
+            patient_code?: string | null;
+            /** Full Name */
+            full_name: string;
+            /** Age */
+            age?: number | null;
+            /** Gender */
+            gender?: string | null;
+            /** Mobile Number */
+            mobile_number?: string | null;
+            /**
+             * Preferred Language
+             * @default en-IN
+             */
+            preferred_language: string;
+        };
+        /** ImportPreviewResponse */
+        ImportPreviewResponse: {
+            /** Total Rows */
+            total_rows: number;
+            /** Valid Count */
+            valid_count: number;
+            /** Invalid Count */
+            invalid_count: number;
+            /** Duplicate Count */
+            duplicate_count: number;
+            /** Rows */
+            rows: components["schemas"]["ImportRowPreview"][];
+        };
+        /** ImportRowPreview */
+        ImportRowPreview: {
+            /** Row Number */
+            row_number: number;
+            /** Patient Code */
+            patient_code: string | null;
+            /** Full Name */
+            full_name: string;
+            /** Age */
+            age: number | null;
+            /** Gender */
+            gender: string | null;
+            /** Mobile Number */
+            mobile_number: string | null;
+            /** Preferred Language */
+            preferred_language: string;
+            /** Status */
+            status: string;
+            /** Errors */
+            errors?: string[];
+        };
         /** LoginRequest */
         LoginRequest: {
             /** Identifier */
@@ -198,6 +677,207 @@ export interface components {
              * @default logged_out
              */
             status: string;
+        };
+        /** PatientCreateRequest */
+        PatientCreateRequest: {
+            /** Patient Code */
+            patient_code?: string | null;
+            /** Full Name */
+            full_name: string;
+            /** Preferred Display Name */
+            preferred_display_name?: string | null;
+            /** Preferred Pronunciation */
+            preferred_pronunciation?: string | null;
+            /** Age */
+            age?: number | null;
+            /** Gender */
+            gender?: string | null;
+            /** Mobile Number */
+            mobile_number?: string | null;
+            /**
+             * Preferred Language
+             * @default en-IN
+             */
+            preferred_language: string;
+            /**
+             * Name Announcement Opt In
+             * @default false
+             */
+            name_announcement_opt_in: boolean;
+            /**
+             * Patient Id Display Consent
+             * @default false
+             */
+            patient_id_display_consent: boolean;
+            /** @default TOKEN_ONLY */
+            privacy_preference: components["schemas"]["PrivacyMode"];
+        };
+        /** PatientResponse */
+        PatientResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Patient Code */
+            patient_code: string;
+            /** Full Name */
+            full_name: string;
+            /** Preferred Display Name */
+            preferred_display_name: string | null;
+            /** Preferred Pronunciation */
+            preferred_pronunciation: string | null;
+            /** Age */
+            age: number | null;
+            /** Gender */
+            gender: string | null;
+            /** Mobile Number */
+            mobile_number: string | null;
+            /** Preferred Language */
+            preferred_language: string;
+            /** Name Announcement Opt In */
+            name_announcement_opt_in: boolean;
+            /** Patient Id Display Consent */
+            patient_id_display_consent: boolean;
+            /** Privacy Preference */
+            privacy_preference: string;
+            /** Potential Duplicates */
+            potential_duplicates?: string[];
+        };
+        /** PatientUpdateRequest */
+        PatientUpdateRequest: {
+            /** Full Name */
+            full_name?: string | null;
+            /** Preferred Display Name */
+            preferred_display_name?: string | null;
+            /** Preferred Pronunciation */
+            preferred_pronunciation?: string | null;
+            /** Age */
+            age?: number | null;
+            /** Gender */
+            gender?: string | null;
+            /** Mobile Number */
+            mobile_number?: string | null;
+            /** Preferred Language */
+            preferred_language?: string | null;
+            /** Name Announcement Opt In */
+            name_announcement_opt_in?: boolean | null;
+            /** Patient Id Display Consent */
+            patient_id_display_consent?: boolean | null;
+            privacy_preference?: components["schemas"]["PrivacyMode"] | null;
+        };
+        /**
+         * PrivacyMode
+         * @enum {string}
+         */
+        PrivacyMode: "TOKEN_ONLY" | "MASKED_NAME" | "PREFERRED_NAME" | "FULL_NAME" | "OPTIONAL_PATIENT_ID";
+        /** QueueActionRequest */
+        QueueActionRequest: {
+            /** Room Id */
+            room_id?: string | null;
+            /** Reason */
+            reason?: string | null;
+            /** Expected Version */
+            expected_version?: number | null;
+        };
+        /** QueueEntryResponse */
+        QueueEntryResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /**
+             * Appointment Id
+             * Format: uuid
+             */
+            appointment_id: string;
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /** Patient Code */
+            patient_code: string;
+            /** Patient Name */
+            patient_name: string;
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Room Id */
+            room_id: string | null;
+            /**
+             * Service Date
+             * Format: date
+             */
+            service_date: string;
+            /** Token Number */
+            token_number: string;
+            /** Token Sequence */
+            token_sequence: number;
+            /** Status */
+            status: string;
+            /** Priority Level */
+            priority_level: number;
+            /** Priority Reason */
+            priority_reason: string | null;
+            /**
+             * Checked In At
+             * Format: date-time
+             */
+            checked_in_at: string;
+            /** Called At */
+            called_at: string | null;
+            /** Consultation Started At */
+            consultation_started_at: string | null;
+            /** Consultation Completed At */
+            consultation_completed_at: string | null;
+            /** Recall Count */
+            recall_count: number;
+            /** Version */
+            version: number;
+        };
+        /** RecallResponse */
+        RecallResponse: {
+            queue_entry: components["schemas"]["QueueEntryResponse"];
+            /**
+             * Announcement Event Id
+             * Format: uuid
+             */
+            announcement_event_id: string;
+            /** Rendered Text */
+            rendered_text: string;
+        };
+        /** RoomResponse */
+        RoomResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Hospital Id
+             * Format: uuid
+             */
+            hospital_id: string;
+            /** Department Id */
+            department_id: string | null;
+            /** Room Number */
+            room_number: string;
+            /** Name */
+            name: string;
         };
         /** StaffUserSummaryResponse */
         StaffUserSummaryResponse: {
@@ -445,6 +1125,580 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StaffUserSummaryResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_patients_api_v1_patients_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_patient_api_v1_patients_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_patient_api_v1_patients__patient_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_patient_import_api_v1_patients_import_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_preview_patient_import_api_v1_patients_import_preview_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportPreviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_patient_import_api_v1_patients_import_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportConfirmResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_patients_csv_api_v1_patients_export_csv_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    list_doctors_api_v1_doctors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorResponse"][];
+                };
+            };
+        };
+    };
+    list_rooms_api_v1_rooms_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomResponse"][];
+                };
+            };
+        };
+    };
+    list_appointments_api_v1_appointments_get: {
+        parameters: {
+            query?: {
+                service_date?: string | null;
+                doctor_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppointmentResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_appointment_api_v1_appointments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppointmentResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_in_appointment_api_v1_appointments__appointment_id__check_in_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_doctor_queue_api_v1_queues__doctor_id__get: {
+        parameters: {
+            query?: {
+                service_date?: string | null;
+            };
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    call_next_patient_api_v1_queues__doctor_id__call_next_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QueueActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    call_selected_patient_api_v1_queue_entries__entry_id__call_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QueueActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recall_patient_api_v1_queue_entries__entry_id__recall_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecallResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_call_api_v1_queue_entries__entry_id__undo_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QueueActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_consultation_api_v1_queue_entries__entry_id__start_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QueueEntryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_consultation_api_v1_queue_entries__entry_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CompleteActionRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompleteResponse"];
                 };
             };
             /** @description Validation Error */

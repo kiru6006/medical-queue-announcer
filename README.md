@@ -41,8 +41,8 @@ Database-driven, real-time patient queue management, voice announcement, and liv
 ## Build Gates Status
 
 - [x] **Phase 0**: Repo initialization, traceability matrix, dependency version pinning
-- [x] **Gate 1**: Foundation (monorepo scaffold, PostgreSQL schema/migrations, auth, RBAC, OpenAPI/TS client — real-PG migration test pending local PG/Docker)
-- [ ] **Gate 2**: Core queue workflow (patients, CSV/XLSX import, atomic tokens, state machine, idempotency, staff UI)
+- [x] **Gate 1**: Foundation (monorepo scaffold, PostgreSQL schema/migrations, auth, RBAC, OpenAPI/TS client)
+- [x] **Gate 2**: Core queue workflow (patients, CSV/XLSX import/export, atomic tokens, state machine, idempotency, Reception & Doctor UIs, CI Postgres 16 + GitHub Pages workflows)
 - [ ] **Gate 3**: Live TV & audio (transactional outbox, WS hub, device pairing, TV layouts, serialized TTS per zone, E2E)
 - [ ] **Gate 4**: Operational features (multi-doctor/zone admin, nurse console, transfers/holds/no-show, reports, alerts)
 - [ ] **Gate 5**: Security, reliability & observability (STRIDE, append-only audit, OTel, Prometheus, backup/restore, Locust)

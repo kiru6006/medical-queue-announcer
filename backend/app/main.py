@@ -5,9 +5,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from app.api.v1.appointments import router as appointments_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.health import router as health_router
 from app.api.v1.hospitals import router as hospitals_router
+from app.api.v1.patients import router as patients_router
+from app.api.v1.queues import router as queues_router
 from app.core.config import Settings, get_settings
 from app.core.database import build_engine, build_session_factory
 from app.core.errors import register_exception_handlers
@@ -54,6 +57,9 @@ def create_app(
     app.include_router(health_router)
     app.include_router(auth_router)
     app.include_router(hospitals_router)
+    app.include_router(patients_router)
+    app.include_router(appointments_router)
+    app.include_router(queues_router)
 
     return app
 

@@ -5,6 +5,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const ReceptionPage = lazy(() => import("./pages/ReceptionPage"));
+const DoctorConsolePage = lazy(() => import("./pages/DoctorConsolePage"));
 
 const theme = createTheme({
   palette: {
@@ -23,11 +25,13 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Suspense fallback={<CircularProgress sx={{ m: 4 }} />}>
             <Routes>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/reception" element={<ReceptionPage />} />
+              <Route path="/doctor-console" element={<DoctorConsolePage />} />
               <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
           </Suspense>
