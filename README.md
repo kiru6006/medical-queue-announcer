@@ -7,6 +7,10 @@ Database-driven, real-time patient queue management, voice announcement, and liv
 - Functional Baseline: [medical-queue-BRD.md](medical-queue-BRD.md)
 - Engineering Spec & Gates: [medical-SPEC.md](medical-SPEC.md)
 - Requirements Traceability: [docs/requirements/TRACEABILITY.md](docs/requirements/TRACEABILITY.md)
+- Security Threat Model (STRIDE): [docs/DOC-11-SECURITY-THREAT-MODEL.md](docs/DOC-11-SECURITY-THREAT-MODEL.md)
+- User Manual: [docs/DOC-12-USER-MANUAL.md](docs/DOC-12-USER-MANUAL.md)
+- Deployment & Troubleshooting: [docs/DOC-13-DEPLOYMENT-AND-TROUBLESHOOTING.md](docs/DOC-13-DEPLOYMENT-AND-TROUBLESHOOTING.md)
+- Implementation Status, DoD & Manual Tests: [docs/DOC-14-IMPLEMENTATION-STATUS-AND-DOD.md](docs/DOC-14-IMPLEMENTATION-STATUS-AND-DOD.md)
 - Pinned Dependency Versions: [docs/DOC-19-DEPENDENCY-VERSIONS.md](docs/DOC-19-DEPENDENCY-VERSIONS.md)
 
 ## Approved Architecture Decisions (ADR-0001)
@@ -46,4 +50,4 @@ Database-driven, real-time patient queue management, voice announcement, and liv
 - [x] **Gate 3**: Live TV & audio (backend privacy masker, transactional outbox dispatcher + restart recovery, WS hub, device pairing, masked snapshot, TV layouts A/B/C/E/G, serialized per-zone TTS queue, staff speaker fallback)
 - [x] **Gate 4**: Operational features (priority overrides with reason codes, hold/no-show/requeue/transfer, doctor availability, TV layouts D/F, Nurse Console, SQL reports + CSV export, live operational alerts)
 - [x] **Gate 5**: Security, reliability & observability (STRIDE `DOC-11`, security headers, rate limiter, append-only audit hash chain + PG trigger, OpenTelemetry, PHI-free `/metrics`, PG backup/restore/verify scripts, Locust load profile)
-- [ ] **Gate 6**: Pilot preparation (docs, manuals, required manual hardware/voice verification checklist)
+- [x] **Gate 6**: Pilot preparation (user manual `DOC-12`, deployment/TV/troubleshooting `DOC-13`, DoD readiness & required manual tests checklist `DOC-14`)
